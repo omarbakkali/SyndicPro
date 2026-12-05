@@ -1,0 +1,20 @@
+<?php
+/**
+ * Copiez ce fichier en "config.local.php" (même dossier) puis adaptez les valeurs.
+ * Le fichier config.local.php contient des secrets : il est protégé par .htaccess
+ * et ne doit JAMAIS être partagé.
+ */
+
+// --- Base de données (fournie par votre hébergeur : cPanel > Bases de données MySQL) ---
+define('DB_HOST', 'localhost');
+define('DB_NAME', 'nomcpanel_syndic');
+define('DB_USER', 'nomcpanel_user');
+define('DB_PASS', 'MotDePasseTresSolide');
+
+// --- Application ---
+define('APP_NAME', 'SyndicPro');
+define('APP_ENV', 'production');          // 'dev' uniquement pour tester sur votre PC
+define('APP_URL', 'https://syndic.mondomaine.ma');   // sans slash final
+define('MAIL_FROM', 'no-reply@mondomaine.ma');       // une adresse de VOTRE domaine (évite le spam)
+define('SESSION_DUREE_MIN', 120);
+define('FORCER_HTTPS', true);             // true quand le certificat SSL (HTTPS) est actif

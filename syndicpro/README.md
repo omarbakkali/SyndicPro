@@ -1,78 +1,91 @@
-# SyndicPro — Gestion de copropriété
+<div align="center">
 
-Application web de gestion de copropriété avec trois espaces : **administrateur**, **syndic** et **copropriétaire**. Cotisations, impayés, dépenses, bilan financier, assemblées générales, annonces et réclamations.
+# 🏢 SyndicPro — Gestion de Copropriété
 
-![PHP](https://img.shields.io/badge/PHP-5.x%20→%208.x-777BB4) ![MySQL](https://img.shields.io/badge/MySQL-MariaDB-4479A1) ![HTML5](https://img.shields.io/badge/HTML5-CSS3%20·%20JS-E34F26) ![licence](https://img.shields.io/badge/licence-MIT-green)
+**Plateforme web complète de gestion de copropriété multi-espaces (Administrateur, Syndic & Copropriétaire) avec suivi financier, appels de cotisations, gestion des impayés, assemblées générales et réclamations.**
 
-> **English summary** — PHP/MySQL property-management web app (syndic, owners, admin): monthly dues, unpaid follow-up, expenses, annual balance sheet, meetings, announcements and claims. Role-based access, CSRF protection, prepared statements.
+[![PHP](https://img.shields.io/badge/PHP-5.x%20%E2%86%92%208.x-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
+[![MySQL](https://img.shields.io/badge/MySQL-MariaDB-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](#)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](#)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](#)
+[![Licence MIT](https://img.shields.io/badge/Licence-MIT-2ea44f?style=for-the-badge)](LICENSE)
 
-🔗 **Démo en ligne** : https://omar.gt.tc/SyndicPro/syndic-app-php5/login.php
+<br />
 
-## Aperçu
+[![Démo en ligne](https://img.shields.io/badge/%F0%9F%8C%90%20Voir%20la%20D%C3%A9mo%20en%20ligne-0F766E?style=for-the-badge)](https://omar.gt.tc/SyndicPro/syndic-app-php5/login.php)
+[![Portfolio](https://img.shields.io/badge/%F0%9F%92%BC%20Portfolio%20Omar%20El%20Bakkali-111827?style=for-the-badge)](https://omarbk-portfolio.vercel.app)
 
-| Connexion | Tableau de bord du syndic |
-|---|---|
+<br />
+
+<img src="docs/screenshots/02-tableau-de-bord-syndic.jpg" alt="SyndicPro — Tableau de bord du syndic" width="100%" />
+
+</div>
+
+---
+
+## 📌 Présentation
+
+**SyndicPro** est une application web métier développée en **PHP / MySQL** destinée à digitaliser et simplifier la gestion quotidienne des résidences en copropriété. Elle centralise la comptabilité, le recouvrement des charges, la maintenance et la communication entre le syndic et les résidents au sein d'une interface claire, moderne et sécurisée.
+
+---
+
+## 📸 Aperçu en images
+
+| 🔐 Authentification sécurisée | 📊 Tableau de bord Syndic |
+| :---: | :---: |
 | ![Connexion](docs/screenshots/01-connexion.jpg) | ![Tableau de bord du syndic](docs/screenshots/02-tableau-de-bord-syndic.jpg) |
+| *Portail de connexion unifié avec redirection selon le rôle* | *Indicateurs clés, trésorerie sur 6 mois et taux de recouvrement* |
 
-| Cotisations & paiements | Bilan financier |
-|---|---|
+| 💳 Cotisations & Paiements | 📈 Bilan Financier Annuel |
+| :---: | :---: |
 | ![Cotisations & paiements](docs/screenshots/03-cotisations.jpg) | ![Bilan financier](docs/screenshots/04-bilan-financier.jpg) |
+| *Génération mensuelle des appels de fonds et encaissements* | *Synthèse comptable par résidence avec export CSV et impression PDF* |
 
-| Réclamations & maintenance | Espace copropriétaire |
-|---|---|
+| 🛠️ Réclamations & Maintenance | 🏠 Espace Copropriétaire |
+| :---: | :---: |
 | ![Réclamations & maintenance](docs/screenshots/05-reclamations.jpg) | ![Espace copropriétaire](docs/screenshots/06-espace-coproprietaire.jpg) |
+| *Suivi des incidents signalés, priorisation et réponses aux résidents* | *Vue dédiée au résident : appartement, solde, reçus, AG et annonces* |
 
-## Fonctionnalités
+---
 
-**Syndic** : copropriétaires et appartements, appels de cotisation mensuels, encaissements et reçus, validation des paiements déclarés en ligne, suivi des impayés avec lettre de relance, dépenses et factures, bilan financier annuel (export CSV / impression), assemblées générales et procès-verbaux, annonces, réclamations.
-**Copropriétaire** : situation financière, déclaration de paiement avec justificatif, téléchargement des reçus, annonces, réclamations, assemblées générales.
-**Administrateur** : comptes utilisateurs, résidences et syndics, journal d'activité, sauvegarde de la base, diagnostic de sécurité.
+## ✨ Fonctionnalités par espace
 
-## Sécurité
+- **Espace Syndic** (`syndic/`) : Gestion des copropriétaires et appartements, appels de cotisation mensuels, encaissements et reçus, validation des paiements déclarés en ligne, suivi des impayés avec lettre de relance, dépenses et factures, bilan financier annuel (export CSV / impression PDF), assemblées générales et procès-verbaux, annonces, réclamations.
+- **Espace Copropriétaire** (`proprietaire/`) : Situation financière détaillée, déclaration de paiement avec justificatif, téléchargement des reçus officiels, annonces de la résidence, réclamations avec suivi de statut, convocations aux assemblées générales.
+- **Espace Administrateur** (`admin/`) : Gestion des comptes utilisateurs, des résidences et des syndics, journal d'activité complet, sauvegarde SQL de la base et diagnostic de sécurité.
 
-- Mots de passe hachés, politique de robustesse, mot de passe actuel exigé pour toute modification sensible
-- Protection CSRF, requêtes préparées, échappement systématique des sorties
-- Blocage temporaire après 5 échecs de connexion, expiration de session, comptes revalidés à chaque requête
-- Cloisonnement strict entre syndics, pièces jointes servies uniquement après contrôle des droits
-- En-têtes HTTP de sécurité, HTTPS forçable, erreurs techniques jamais affichées aux visiteurs (journal `logs/erreurs.log`)
-- « Mot de passe oublié » par e-mail (jeton à usage unique, 1 heure)
+---
 
-## Installation locale (XAMPP / WAMP)
+## 🔐 Sécurité
 
-1. Copier le dossier dans `htdocs` (ou `www`).
-2. Importer `sql/schema.sql` dans phpMyAdmin (base + tables + données de démonstration).
-3. Ouvrir `http://localhost/syndic-app-php5/`.
-4. Comptes de **démonstration** (mot de passe `password123`) : `admin@syndic.ma`, `ahmed.syndic@syndic.ma`, `karim.b@mail.com`.
-5. Optionnel — erreurs détaillées en local : copier `config/config.local.php.example` en `config/config.local.php` et définir `APP_ENV` à `dev`.
+- Mots de passe hachés, politique de robustesse et mot de passe actuel exigé pour toute modification sensible
+- Protection **CSRF**, requêtes **préparées** (anti-injection SQL) et échappement systématique des sorties (**XSS**)
+- Blocage temporaire après 5 échecs de connexion, expiration de session et revalidation des comptes à chaque requête
+- Cloisonnement strict entre syndics et pièces jointes servies uniquement après contrôle des droits
+- En-têtes HTTP de sécurité, HTTPS forçable et journalisation interne (`logs/erreurs.log`) sans affichage technique aux visiteurs
+- Réinitialisation de mot de passe par jeton unique temporaire (validité 1 heure)
 
-Variables d'environnement possibles (voir `.env.example`) : `SYNDIC_DB_HOST`, `SYNDIC_DB_NAME`, `SYNDIC_DB_USER`, `SYNDIC_DB_PASS`, `SYNDIC_ENV`.
+---
 
-> ⚠️ Les comptes et données de démonstration ne doivent **jamais** être utilisés en production. Pour une mise en ligne, suivre [`GUIDE_HEBERGEMENT.md`](GUIDE_HEBERGEMENT.md) : l'assistant `install.php` configure la base et crée le compte administrateur.
+## 🚀 Installation locale (XAMPP / WAMP)
 
-## Base de données
+1. Copier ce dossier dans `htdocs/` (ou `www/`).
+2. Importer `sql/schema.sql` dans **phpMyAdmin** (crée la base, les tables et les données de démonstration).
+3. Ouvrir l'application dans le navigateur.
+4. Comptes de **démonstration** (mot de passe `password123`) :
+   - Administrateur : `admin@syndic.ma`
+   - Syndic : `ahmed.syndic@syndic.ma`
+   - Copropriétaire : `karim.b@mail.com`
+5. *Optionnel* — copier `config/config.local.php.example` en `config/config.local.php` et définir `APP_ENV` à `dev` en développement local.
 
-| Fichier | Usage |
-|---|---|
-| `sql/structure.sql` | Structure seule (utilisée par `install.php`) |
-| `sql/demo_data.sql` | Données de démonstration |
-| `sql/schema.sql` | Tout-en-un pour XAMPP (base + structure + démo) |
+> ⚠️ En production, suivre [`GUIDE_HEBERGEMENT.md`](GUIDE_HEBERGEMENT.md) et utiliser l'assistant [`install.php`](install.php) (`sql/structure.sql`).
 
-## Structure
+---
 
-```
-admin/  syndic/  proprietaire/   pages par espace
-includes/                        authentification, fonctions, gabarits
-config/                          réglages
-assets/                          styles, scripts, images
-sql/                             base de données
-uploads/  logs/                  pièces jointes et journaux (accès direct interdit)
-```
+## 👤 Auteur & Licence
 
-## Auteur
+**Omar El Bakkali** — *Développeur Web & Logiciel Full-Stack*
+[Portfolio](https://omarbk-portfolio.vercel.app) · [GitHub](https://github.com/omarbakkali) · [LinkedIn](https://www.linkedin.com/in/omar-bakkali/) · [bakkaliomar26@gmail.com](mailto:bakkaliomar26@gmail.com)
 
-**Omar El Bakkali** — Développeur Full-Stack junior, étudiant en cycle ingénieur (ISGI Tétouan).
-[GitHub](https://github.com/omarbakkali) · [LinkedIn](https://www.linkedin.com/in/omar-bakkali/) · bakkaliomar26@gmail.com
-
-## Licence
-
-Distribué sous licence MIT — voir [`LICENSE`](LICENSE).
+Distribué sous licence **MIT** — voir [`LICENSE`](LICENSE).
